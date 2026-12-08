@@ -1,0 +1,20 @@
+# Where the model gets its input, and links to the companion project.
+
+audit:
+  # issue_rates.csv published by the BSC Customer Drop-off Audit (bsc-cx-audit)
+  issue_rates_url: "https://raw.githubusercontent.com/rie4i0k/bsc-cx-audit/main/outputs/issue_rates.csv"
+  # Small JSON file saying whether that CSV was built from synthetic or real data
+  meta_url: "https://raw.githubusercontent.com/rie4i0k/bsc-cx-audit/main/outputs/issue_rates_meta.json"
+  timeout_seconds: 6
+
+links:
+  this_app_url: ""                 # live app, "" until deployed
+  this_repo_url: "https://github.com/rie4i0k/bsc-repeat-model"
+  audit_app_url: ""                # live app, "" until deployed
+  audit_repo_url: "https://github.com/rie4i0k/bsc-cx-audit"
+
+sensitivity:
+  swing: 0.25                      # ±25%
+  variables: [repeat_rate_drop_if_issue, average_order_value, customer_acquisition_cost]
+
+months_per_year: 12

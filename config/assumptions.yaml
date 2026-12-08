@@ -1,0 +1,141 @@
+# Every number the model uses lives in this file. Nothing is hard-coded in src/.
+# Each entry has a plain-English description and a `source`: a public URL, or
+# "my assumption" where no public figure exists. All defaults below are
+# illustrative assumptions, chosen to be plausible for an Indian D2C grooming
+# brand, NOT Bombay Shaving Company's actual figures. Replace them as better
+# information becomes available. Every value is also editable in the app.
+#
+# Per-category blocks use a `default` value for any category not listed.
+
+average_order_value:
+  description: "Average order value of a first purchase, in rupees, by product category."
+  unit: "₹ per order"
+  source: "my assumption"
+  values:
+    Razor: 450
+    Trimmer: 1300
+    Shaving consumables: 300
+    Skincare: 400
+    Fragrance: 600
+    Bombae: 500
+    default: 450
+
+gross_margin_pct:
+  description: "Gross margin on an order (revenue minus product, packaging and fulfilment cost), as a share of order value."
+  unit: "share of order value"
+  source: "my assumption"
+  values:
+    Razor: 0.60
+    Trimmer: 0.40
+    Shaving consumables: 0.60
+    Skincare: 0.65
+    Fragrance: 0.65
+    Bombae: 0.60
+    default: 0.55
+
+baseline_repeat_rate:
+  description: "Share of first-time buyers who buy again within 12 months when the first order goes smoothly."
+  unit: "share of first-time buyers"
+  source: "my assumption"
+  values:
+    Razor: 0.35          # blades and cartridges are naturally replenished
+    Trimmer: 0.15        # durable product, slower to repurchase
+    Shaving consumables: 0.40
+    Skincare: 0.30
+    Fragrance: 0.20
+    Bombae: 0.30
+    default: 0.25
+
+review_bias_adjustment:
+  description: >-
+    Public reviews over-represent unhappy customers, so the share of reviews mentioning an issue
+    is higher than the share of all buyers who hit it. The model multiplies every audit issue rate
+    by this factor. 0.25 means roughly 1 in 4 review-level mentions is assumed to reflect
+    buyer-level incidence. Set it to 1 when the rates come from test orders or internal data.
+  unit: "multiplier (0 to 1)"
+  source: "my assumption"
+  value: 0.25
+
+repeat_rate_drop_if_issue:
+  description: >-
+    How much a bad first experience cuts the chance of buying again, relative to the baseline.
+    0.5 means a buyer who hits an issue is half as likely to come back.
+  unit: "relative reduction (0 to 1)"
+  source: "my assumption"
+  value: 0.5
+
+orders_per_repeat_customer_per_year:
+  description: "Number of orders a repeat customer places in a year."
+  unit: "orders per year"
+  source: "my assumption"
+  value: 3
+
+customer_acquisition_cost:
+  description: "Paid marketing cost of winning one new customer, used to price replacing a customer who did not come back."
+  unit: "₹ per new customer"
+  source: "my assumption"
+  value: 600
+
+refund_cost_pct:
+  description: >-
+    Average refund, credit or write-off per buyer who hits an issue, as a share of order value.
+    An average across all affected buyers: many issues never lead to a refund.
+  unit: "share of order value"
+  source: "my assumption"
+  value: 0.10
+
+reshipping_cost:
+  description: "Average reshipping and reverse-logistics cost per buyer who hits an issue (again averaged across all affected buyers)."
+  unit: "₹ per affected buyer"
+  source: "my assumption"
+  value: 40
+
+monthly_first_time_buyers:
+  description: "First-time buyers per month in each product category and channel. Illustrative volumes."
+  unit: "buyers per month"
+  source: "my assumption"
+  default: 2000          # used for any category x channel not listed
+  values:
+    - {product_category: Razor, channel_type: Marketplace, buyers: 40000}
+    - {product_category: Trimmer, channel_type: Marketplace, buyers: 15000}
+    - {product_category: Razor, channel_type: Quick commerce, buyers: 20000}
+    - {product_category: Shaving consumables, channel_type: Quick commerce, buyers: 25000}
+    - {product_category: Trimmer, channel_type: Own website, buyers: 3000}
+    - {product_category: Skincare, channel_type: Own website, buyers: 4000}
+    - {product_category: Fragrance, channel_type: Marketplace, buyers: 8000}
+
+# Candidate fixes. Use "All" to target every issue, category or channel.
+fixes:
+  source: "my assumption"
+  description: "One-off cost of each fix and how much it is expected to cut the targeted issue rate."
+  items:
+    - fix_name: "Trimmer warranty fast-track (48-hour replacement)"
+      issue_type: warranty_or_support
+      product_category: Trimmer
+      channel_type: All
+      fix_cost: 2500000
+      expected_issue_reduction_pct: 0.40
+    - fix_name: "Marketplace delivery-promise monitoring"
+      issue_type: delivery_delay
+      product_category: All
+      channel_type: Marketplace
+      fix_cost: 1200000
+      expected_issue_reduction_pct: 0.30
+    - fix_name: "Quick-commerce pick-and-pack check"
+      issue_type: wrong_or_missing_item
+      product_category: All
+      channel_type: Quick commerce
+      fix_cost: 1500000
+      expected_issue_reduction_pct: 0.50
+    - fix_name: "Trimmer batch quality testing"
+      issue_type: product_quality
+      product_category: Trimmer
+      channel_type: All
+      fix_cost: 4000000
+      expected_issue_reduction_pct: 0.25
+    - fix_name: "Instant refunds for first-time buyers"
+      issue_type: refund_or_return
+      product_category: All
+      channel_type: All
+      fix_cost: 2000000
+      expected_issue_reduction_pct: 0.30

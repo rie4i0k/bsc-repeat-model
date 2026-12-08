@@ -1,0 +1,2 @@
+-r requirements.txt
+formulas==1.3.4   # recalculates the Excel workbook in tests (no Excel/LibreOffice needed)

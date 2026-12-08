@@ -1,0 +1,23 @@
+# Real, hand-collected data stays on your machine
+data/real/
+
+# Secrets and local config
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+.claude/

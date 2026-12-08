@@ -1,131 +1,206 @@
 # BSC Repeat Customer Value Model
 
-**Puts a rupee value on each point where first-time buyers drop off, and ranks which fix pays back fastest.**
+**What does each bad first experience cost in rupees, and which fix pays for itself fastest?**
 
 [![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20app-2F5D62?style=for-the-badge)](https://bsc-repeat-model.streamlit.app)
 &nbsp; [![Download the Excel model](https://img.shields.io/badge/download-Excel%20model-B08D57?style=for-the-badge)](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)
-&nbsp; [![Companion project: Customer Drop-off Audit](https://img.shields.io/badge/companion-Customer%20Drop--off%20Audit-2F5D62?style=for-the-badge)](https://github.com/rie4i0k/bsc-cx-audit)
+&nbsp; [![Part 1: Customer Drop-off Audit](https://img.shields.io/badge/part%201-Customer%20Drop--off%20Audit-2F5D62?style=for-the-badge)](https://github.com/rie4i0k/bsc-cx-audit)
 
 > Independent portfolio project by Riya R Kamath. Not affiliated with or endorsed by Bombay Shaving Company. Uses public information and synthetic sample data.
 
-> **SYNTHETIC SAMPLE DATA.** The issue rates this model reads today are invented, and every rupee assumption is illustrative. Nothing in the app or screenshots is a finding about, or a figure from, Bombay Shaving Company.
+> **SYNTHETIC SAMPLE DATA.** The problem rates this model reads today are made up, and every rupee assumption is illustrative. Nothing here is a finding about, or a figure from, Bombay Shaving Company.
 
 ---
 
-## 1. The business question
+## In one minute
 
-**How can BSC turn more first-time buyers into repeat customers?**
+**The question.** How can BSC turn more first-time buyers into repeat customers?
 
-BSC's parent company grew revenue 139% to ₹634.7 Cr in FY26 and spent ₹158 Cr on advertising. Customers who come back on their own reduce how much has to be spent on finding new ones, so a bad first experience costs more than the refund: it also costs the repeat orders that never happen and the marketing spend needed to replace that customer. This model adds those costs up for each drop-off point and ranks candidate fixes by how quickly they pay for themselves.
+**Why it matters.** BSC's parent company grew revenue 139% to ₹634.7 Cr in FY26 and spent ₹158 Cr on advertising. When a first order goes wrong, the cost isn't just the refund. The buyer may never order again, so the brand also loses their future orders and has to pay to win a new customer in their place.
 
-## 2. How the two projects connect
+**What this project does.** It takes the problems found in [Part 1, the Customer Drop-off Audit](https://github.com/rie4i0k/bsc-cx-audit), and for each one adds up three costs:
+1. **The direct cost**: refunds and reshipping.
+2. **The lost future orders**: profit from repeat purchases that never happen.
+3. **The replacement cost**: what it costs to win a new customer in their place.
 
-The [**Customer Drop-off Audit**](https://github.com/rie4i0k/bsc-cx-audit) ([live app](https://bsc-cx-audit.streamlit.app)) finds where first-time buyers drop off and publishes `issue_rates.csv`. This model reads that file directly from the audit repo, prices each drop-off point and ranks the fixes. After a fix, the audit is re-run and the *Before vs after* tab measures the value recovered.
+Then it ranks possible fixes by **how many months each takes to pay for itself**.
+
+---
+
+## How to explore it, step by step
+
+You can use the **live app** (click the button at the top, nothing to install) or the **Excel model** (same maths, as a spreadsheet).
+
+### In the live app
+
+**Step 1. Open the app** at [bsc-repeat-model.streamlit.app](https://bsc-repeat-model.streamlit.app).
+If nobody has used it for a while it shows a "wake up" button. Click it and wait about 30 seconds.
+
+**Step 2. Read the Overview tab.** It explains the question, how this links to Part 1, and the three costs in plain English. By default the app reads Part 1's latest results straight from GitHub.
+
+**Step 3. Open "Cost of each drop-off".** This shows **which problems cost the most per month**.
+- The bar chart splits each problem's cost into its three parts.
+- The box chart (a *treemap*) breaks it down further: problem → product → channel. **Bigger box = bigger cost.**
+- A table lists the ten costliest spots.
+
+![Cost of each drop-off](docs/cost.png)
+
+**Step 4. Open "What to fix first".** This is the main result. Each possible fix is listed with its one-off cost, the money it saves per month and per year, and its **payback time in months**. The top fix is highlighted, with a one-sentence takeaway written from the numbers.
+
+![What to fix first](docs/fix_first.png)
+
+**Step 5. Open "How sure are we?"** Some inputs are guesses, so this tab moves the three most important ones up and down by 25% and shows how much the answer changes. **Longer bars = that guess matters more.** A message says whether the top fix stays the same.
+
+![How sure are we?](docs/sensitivity.png)
+
+**Step 6. Open "Before vs after".** After a fix is made, Part 1 is run again. This tab compares the old and new results and shows how much value the fix recovered. It shows a sample comparison by default, and you can upload your own two files.
+
+**Step 7. Try changing the assumptions.** The sidebar on the left holds every input: order value, profit margin, how many buyers come back, cost of winning a customer, buyers per month, and the list of possible fixes. Change any of them and every chart updates. **Reset to defaults** puts everything back.
+
+**Step 8. Open "Download"** to get the Excel model and the results as CSV files.
+
+### In the Excel model
+
+[Download it here](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx). It opens in Excel, Google Sheets or Numbers. Go through the tabs in this order:
+
+| Step | Sheet | What you'll find |
+|---|---|---|
+| 1 | **Read Me** | What the model does, in plain English. |
+| 2 | **Fix Ranking** | The main result: fixes ranked by payback, with the top one highlighted. |
+| 3 | **Model** | One row per product × channel × problem, showing each cost as a live formula. |
+| 4 | **Assumptions** | Every input. **Blue cells are editable**: change one and the whole model recalculates. |
+| 5 | **Issue Rates** | The problem rates that came from Part 1. |
+
+---
+
+## How it works, step by step
+
+Here is the maths for **one** problem, using simple example numbers.
+
+> **Example inputs** (made up, for illustration):
+> 10,000 first-time buyers a month · 20% of them mention a late delivery in reviews · average order ₹450 · profit margin 60% · 35% of buyers normally come back · repeat buyers order 3 times a year · ₹600 to win a new customer
+
+**Step 1. Correct for unhappy reviewers.** People with a bad experience write more reviews, so a review rate overstates the real rate. The model scales it down (by default to a quarter).
+> 20% × 0.25 = **5%** of buyers really had the problem.
+
+**Step 2. Count the affected buyers.**
+> 10,000 × 5% = **500 buyers** a month.
+
+**Step 3. Direct cost** (refunds and reshipping). On average, refunds cost 10% of the order value, plus ₹40 to reship.
+> 500 × (10% × ₹450 + ₹40) = 500 × ₹85 = **₹42,500**
+
+**Step 4. How many repeat customers are lost?** Normally 35% would come back. A bad experience is assumed to halve that.
+> 500 × 35% × 50% = **87.5 customers** who would have come back, but won't.
+
+**Step 5. Lost future profit.**
+> 87.5 × 3 orders × ₹450 × 60% margin = **₹70,875**
+
+**Step 6. Replacement cost** (winning new customers in their place).
+> 87.5 × ₹600 = **₹52,500**
+
+**Step 7. Add it up.**
+> ₹42,500 + ₹70,875 + ₹52,500 = **₹1,65,875 a month**
+
+**Step 8. Rank the fixes.** Say a fix costs ₹5 lakh and cuts this problem in half.
+> Monthly saving = ₹1,65,875 × 50% = **₹82,938**
+> Payback = ₹5,00,000 ÷ ₹82,938 ≈ **6 months**
+
+The model does this for every product × channel × problem, then ranks the fixes. The fastest payback goes first.
+
+Every input lives in [`config/assumptions.yaml`](config/assumptions.yaml) with a description and a source. Nothing is hidden in the code.
+
+---
+
+## How the two projects connect
 
 ```mermaid
 flowchart LR
-    A["Customer Drop-off Audit"] -->|issue_rates.csv| B["Repeat Customer Value Model<br/>(this repo)"]
-    B -->|ranked fixes| C["Fix the top<br/>drop-off point"]
-    C --> D["Re-audit"]
+    A["1. Drop-off audit<br/>finds where buyers drop off"] -->|issue_rates.csv| B["2. This model<br/>puts a ₹ cost on each problem"]
+    B -->|ranked list of fixes| C["3. Fix the<br/>top problem"]
+    C --> D["4. Run the<br/>audit again"]
     D -->|new issue_rates.csv| B
 ```
 
-## 3. The Excel model (start here)
+---
 
-**[Download the Excel model](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)** (`excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx`). It opens in Excel, Google Sheets or Numbers.
+## What to keep in mind
 
-- **Assumptions:** every input in blue (order value, margin, repeat rates, acquisition cost, buyer volumes, candidate fixes). Change one and everything recalculates.
-- **Issue Rates:** the audit's output.
-- **Model:** one row per category × channel × issue, with the four formulas below written as real Excel formulas.
-- **Fix Ranking:** monthly saving, annual saving and payback for each fix, ranked, with the top fix highlighted.
-- **Read Me:** the method in plain English.
+- **The answer is only as good as the assumptions.** The defaults are illustrative, not BSC's figures. The "How sure are we?" tab shows which ones matter most.
+- **Small samples upstream.** Some problem rates come from only a few reviews. The ranking shows how much of each fix's value depends on them.
+- **The review correction is rough.** It's a single, visible adjustment, not a precise one.
+- **Simple economics.** One year of lost repeat profit, no discounting, and fixes are treated separately. The expected effect of a fix is a guess until the re-audit measures it.
+- **Sample data is made up** to demonstrate the method.
 
-The test suite recalculates the workbook and checks it has no formula errors and matches the Python model to the rupee.
+---
 
-## 4. The interactive app
+## For technical readers
 
-| Tab | What you see |
-|---|---|
-| **Overview** | The business question, how it links to the audit, and the four formulas in plain English. |
-| **Cost of each drop-off** | Monthly cost by issue (split into direct cost, lost repeat margin and replacement cost), a treemap by issue → category → channel, and the ten costliest drop-off points. Everything updates as you move the sidebar sliders. |
-| **What to fix first** | Candidate fixes ranked by payback or annual saving, the top fix highlighted, and a one-sentence takeaway written from the numbers. |
-| **How sure are we?** | Sensitivity check: repeat-rate drop, order value and acquisition cost each moved ±25%. A tornado chart, and a plain message saying whether the top fix stays the same. |
-| **Before vs after** | Upload two `issue_rates.csv` files (before and after a fix) to see the change in issue rates and the value recovered. This closes the loop. |
-| **Download** | An Excel workbook with live formulas (see below), plus CSVs of the cost table and ranking. |
+<details>
+<summary><b>Run it on your own computer</b></summary>
 
-The same model also runs as an interactive web app: **[open the live app](https://bsc-repeat-model.streamlit.app)** (no sign-in needed; if it has been idle it takes about 30 seconds to wake up). Every assumption is a slider or input in the sidebar, preloaded from [`config/assumptions.yaml`](config/assumptions.yaml), with a **Reset to defaults** button.
-
-![Cost of each drop-off](docs/cost.png)
-![What to fix first](docs/fix_first.png)
-![How sure are we? Sensitivity tornado chart](docs/sensitivity.png)
-
-## 5. Method and formulas, in plain English
-
-For every product category × channel × issue in the audit file:
-
-- **Rate used** = audit issue rate × *review bias adjustment*. Public reviews over-represent unhappy buyers, so review-based rates are scaled down (default 0.25; set it to 1 for test-order or internal data).
-- **Affected buyers** = first-time buyers per month × rate used.
-
-1. **Direct cost** = affected buyers × (refund cost + reshipping cost). Refund cost is a share of order value, averaged across all affected buyers.
-2. **Lost repeat value** = lost repeat customers × orders per year × average order value × gross margin, where *lost repeat customers* = affected buyers × baseline repeat rate × repeat-rate drop.
-3. **Replacement acquisition cost** = lost repeat customers × customer acquisition cost.
-4. **Total monthly cost** = 1 + 2 + 3. "Monthly" means the cost created by one month of first-time buyers.
-
-For each candidate fix (which targets an issue, category and channel, or "All"):
-
-- **Monthly saving** = total monthly cost of the rows it targets × expected issue reduction.
-- **Payback (months)** = fix cost ÷ monthly saving. **Annual saving** = monthly saving × 12.
-- Fixes are ranked by payback (default) or annual saving. The table also shows how much of each fix's value rests on low-sample audit cells.
-
-Every number lives in [`config/assumptions.yaml`](config/assumptions.yaml), each with a description and a `source` (a public URL, or "my assumption"). No numbers are hard-coded in [`src/model.py`](src/model.py), and the formulas are unit-tested against hand-worked examples in [`tests/test_model.py`](tests/test_model.py).
-
-### How the workbook is built
-
-The app's Download tab and `scripts/build_excel.py` build a workbook with **Read Me**, **Assumptions** (blue cells are inputs), **Issue Rates**, **Model** and **Fix Ranking** sheets. Model and Fix Ranking use real Excel formulas (`SUMIFS`, `RANK`, etc.) that point at the Assumptions sheet, so a finance reviewer can change an input in Excel and watch it flow through. The test suite recalculates the workbook and checks it has no `#REF!`, `#DIV/0!` or `#VALUE!` errors and matches the Python model to the rupee.
-
-## 6. Using it with real data
-
-1. Run the [audit](https://github.com/rie4i0k/bsc-cx-audit) on hand-collected public reviews and test orders, and download its `issue_rates.csv`.
-2. Upload it here (**Upload a CSV** in the sidebar, and tick *This file is built from real data*), or publish it to the audit repo so this app picks it up automatically.
-3. Replace the illustrative assumptions in the sidebar or in `config/assumptions.yaml` with better figures, and record the source of each.
-4. Edit the candidate fixes (sidebar → *Candidate fixes*): name, target, one-off cost and expected reduction.
-5. After a fix goes live, re-run the audit and compare the two files in **Before vs after**.
-
-Run it locally (Python 3.11):
+Needs Python 3.11.
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app.py                                  # the app
+python -m pytest                                      # tests
+pip install formulas && python -m pytest -m slow      # also recalculates the Excel model
+python scripts/build_excel.py                         # rebuild the Excel model
 ```
 
-```bash
-python -m pytest                      # tests
-pip install formulas && python -m pytest -m slow   # also recalculates the Excel workbook
+19 tests in total, including the formulas checked against hand-worked examples.
+</details>
+
+<details>
+<summary><b>Use it with real data</b></summary>
+
+1. Run the [audit](https://github.com/rie4i0k/bsc-cx-audit) on hand-collected reviews and test orders, and download its `issue_rates.csv`.
+2. Upload it here (sidebar → **Upload a CSV**, and tick *This file is built from real data*), or publish it to the audit repo so this app picks it up automatically.
+3. Replace the illustrative assumptions in the sidebar or in `config/assumptions.yaml`, and record the source of each.
+4. Edit the candidate fixes (sidebar → *Candidate fixes*): name, target, one-off cost and expected reduction.
+5. After a fix goes live, re-run the audit and compare the two files in **Before vs after**.
+</details>
+
+<details>
+<summary><b>Formulas used</b></summary>
+
+For every product × channel × problem:
+
+- Rate used = audit issue rate × review bias adjustment (default 0.25; use 1 for test-order or internal data)
+- Affected buyers = first-time buyers per month × rate used
+- **Direct cost** = affected × (refund % × order value + reshipping cost)
+- Lost repeat customers = affected × baseline repeat rate × repeat-rate drop
+- **Lost repeat value** = lost repeat customers × orders per year × order value × gross margin
+- **Replacement cost** = lost repeat customers × customer acquisition cost
+- **Total monthly cost** = direct + lost repeat value + replacement
+
+For each fix (targeting a problem, product and channel, or "All"):
+
+- Monthly saving = total monthly cost of the targeted rows × expected reduction
+- Payback (months) = fix cost ÷ monthly saving; annual saving = monthly saving × 12
+
+The Excel model uses the same formulas as live Excel formulas (`SUMIFS`, `RANK` and so on), and the tests check it matches the Python model to the rupee with no formula errors.
+</details>
+
+<details>
+<summary><b>What's in each folder</b></summary>
+
 ```
-
-## 7. Limitations
-
-- **Assumption-driven.** The rupee values are only as good as the assumptions. The defaults are illustrative, not BSC's figures. Use the sensitivity tab to see which ones matter.
-- **Small samples upstream.** Issue rates from cells with few reviews are noisy. The ranking shows how much of each fix's value depends on them.
-- **Public reviews skew negative.** The review bias adjustment is a single, transparent correction, not a precise one.
-- **Simple economics.** One year of lost repeat margin, no discounting, no interaction between fixes, and expected reductions are estimates until the re-audit measures them.
-- **Synthetic sample data.** The bundled files and the audit's current output are invented to demonstrate the method.
-
-## 8. Project structure
-
+app.py                   the web app
+src/model.py             the cost formulas, fix ranking, sensitivity, before/after
+src/data.py              reads issue_rates.csv from GitHub, an upload or the sample
+src/excel.py             builds the Excel model
+src/ui.py                shared look and feel
+config/assumptions.yaml  every input, with description and source
+config/settings.yaml     audit URL, links, sensitivity settings
+data/sample/             SYNTHETIC problem rates (before and after a fix)
+excel/                   the Excel model
+scripts/build_excel.py   rebuilds it
+tests/                   automated tests
 ```
-app.py                  Streamlit app
-src/model.py            the four formulas, fix ranking, sensitivity, before/after
-src/excel.py            Excel workbook with live formulas
-src/data.py             reads issue_rates.csv from GitHub / upload / sample
-src/ui.py               shared look and feel
-excel/                  the Excel model (default assumptions, synthetic sample)
-scripts/build_excel.py  rebuilds it
-config/assumptions.yaml every input, with description and source
-config/settings.yaml    audit URL, links, sensitivity settings
-data/sample/            SYNTHETIC issue rates (before and after a fix)
-tests/                  pytest suite
-```
+</details>
+
+---
 
 ## About me
 

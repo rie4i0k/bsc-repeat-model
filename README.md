@@ -2,7 +2,8 @@
 
 **Puts a rupee value on each point where first-time buyers drop off, and ranks which fix pays back fastest.**
 
-[![Download the Excel model](https://img.shields.io/badge/download-Excel%20model-B08D57?style=for-the-badge)](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20app-2F5D62?style=for-the-badge)](https://bsc-repeat-model.streamlit.app)
+&nbsp; [![Download the Excel model](https://img.shields.io/badge/download-Excel%20model-B08D57?style=for-the-badge)](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)
 &nbsp; [![Companion project: Customer Drop-off Audit](https://img.shields.io/badge/companion-Customer%20Drop--off%20Audit-2F5D62?style=for-the-badge)](https://github.com/rie4i0k/bsc-cx-audit)
 
 > Independent portfolio project by Riya R Kamath. Not affiliated with or endorsed by Bombay Shaving Company. Uses public information and synthetic sample data.
@@ -19,7 +20,7 @@ BSC's parent company grew revenue 139% to ₹634.7 Cr in FY26 and spent ₹158 C
 
 ## 2. How the two projects connect
 
-The [**Customer Drop-off Audit**](https://github.com/rie4i0k/bsc-cx-audit) finds where first-time buyers drop off and publishes `issue_rates.csv`. This model reads that file directly from the audit repo, prices each drop-off point and ranks the fixes. After a fix, the audit is re-run and the *Before vs after* tab measures the value recovered.
+The [**Customer Drop-off Audit**](https://github.com/rie4i0k/bsc-cx-audit) ([live app](https://bsc-cx-audit.streamlit.app)) finds where first-time buyers drop off and publishes `issue_rates.csv`. This model reads that file directly from the audit repo, prices each drop-off point and ranks the fixes. After a fix, the audit is re-run and the *Before vs after* tab measures the value recovered.
 
 ```mermaid
 flowchart LR
@@ -52,7 +53,7 @@ The test suite recalculates the workbook and checks it has no formula errors and
 | **Before vs after** | Upload two `issue_rates.csv` files (before and after a fix) to see the change in issue rates and the value recovered. This closes the loop. |
 | **Download** | An Excel workbook with live formulas (see below), plus CSVs of the cost table and ranking. |
 
-The same model also runs as an interactive Streamlit app (run it locally with the commands in section 6). Every assumption is a slider or input in the sidebar, preloaded from [`config/assumptions.yaml`](config/assumptions.yaml), with a **Reset to defaults** button.
+The same model also runs as an interactive web app: **[open the live app](https://bsc-repeat-model.streamlit.app)** (no sign-in needed; if it has been idle it takes about 30 seconds to wake up). Every assumption is a slider or input in the sidebar, preloaded from [`config/assumptions.yaml`](config/assumptions.yaml), with a **Reset to defaults** button.
 
 ![Cost of each drop-off](docs/cost.png)
 ![What to fix first](docs/fix_first.png)

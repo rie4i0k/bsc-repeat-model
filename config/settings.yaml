@@ -8,9 +8,9 @@ audit:
   timeout_seconds: 6
 
 links:
-  this_app_url: ""                 # live app, "" until deployed
+  this_app_url: "https://bsc-repeat-model.streamlit.app"
   this_repo_url: "https://github.com/rie4i0k/bsc-repeat-model"
-  audit_app_url: ""                # live app, "" until deployed
+  audit_app_url: "https://bsc-cx-audit.streamlit.app"
   audit_repo_url: "https://github.com/rie4i0k/bsc-cx-audit"
 
 sensitivity:

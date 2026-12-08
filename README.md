@@ -2,8 +2,7 @@
 
 **Puts a rupee value on each point where first-time buyers drop off, and ranks which fix pays back fastest.**
 
-<!-- LIVE_DEMO_BADGE -->
-[![Live demo: coming soon](https://img.shields.io/badge/live%20demo-coming%20soon-B08D57?style=for-the-badge)](#)
+[![Download the Excel model](https://img.shields.io/badge/download-Excel%20model-B08D57?style=for-the-badge)](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)
 &nbsp; [![Companion project: Customer Drop-off Audit](https://img.shields.io/badge/companion-Customer%20Drop--off%20Audit-2F5D62?style=for-the-badge)](https://github.com/rie4i0k/bsc-cx-audit)
 
 > Independent portfolio project by Riya R Kamath. Not affiliated with or endorsed by Bombay Shaving Company. Uses public information and synthetic sample data.
@@ -30,7 +29,19 @@ flowchart LR
     D -->|new issue_rates.csv| B
 ```
 
-## 3. What the app shows
+## 3. The Excel model (start here)
+
+**[Download the Excel model](https://github.com/rie4i0k/bsc-repeat-model/raw/main/excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx)** (`excel/BSC_Repeat_Customer_Value_Model_SYNTHETIC_SAMPLE.xlsx`). It opens in Excel, Google Sheets or Numbers.
+
+- **Assumptions:** every input in blue (order value, margin, repeat rates, acquisition cost, buyer volumes, candidate fixes). Change one and everything recalculates.
+- **Issue Rates:** the audit's output.
+- **Model:** one row per category × channel × issue, with the four formulas below written as real Excel formulas.
+- **Fix Ranking:** monthly saving, annual saving and payback for each fix, ranked, with the top fix highlighted.
+- **Read Me:** the method in plain English.
+
+The test suite recalculates the workbook and checks it has no formula errors and matches the Python model to the rupee.
+
+## 4. The interactive app
 
 | Tab | What you see |
 |---|---|
@@ -41,13 +52,13 @@ flowchart LR
 | **Before vs after** | Upload two `issue_rates.csv` files (before and after a fix) to see the change in issue rates and the value recovered. This closes the loop. |
 | **Download** | An Excel workbook with live formulas (see below), plus CSVs of the cost table and ranking. |
 
-Every assumption is a slider or input in the sidebar, preloaded from [`config/assumptions.yaml`](config/assumptions.yaml), with a **Reset to defaults** button.
+The same model also runs as an interactive Streamlit app (run it locally with the commands in section 6). Every assumption is a slider or input in the sidebar, preloaded from [`config/assumptions.yaml`](config/assumptions.yaml), with a **Reset to defaults** button.
 
 ![Cost of each drop-off](docs/cost.png)
 ![What to fix first](docs/fix_first.png)
 ![How sure are we? Sensitivity tornado chart](docs/sensitivity.png)
 
-## 4. Method and formulas, in plain English
+## 5. Method and formulas, in plain English
 
 For every product category × channel × issue in the audit file:
 
@@ -67,11 +78,11 @@ For each candidate fix (which targets an issue, category and channel, or "All"):
 
 Every number lives in [`config/assumptions.yaml`](config/assumptions.yaml), each with a description and a `source` (a public URL, or "my assumption"). No numbers are hard-coded in [`src/model.py`](src/model.py), and the formulas are unit-tested against hand-worked examples in [`tests/test_model.py`](tests/test_model.py).
 
-### The Excel workbook
+### How the workbook is built
 
-The Download tab builds a workbook with **Read Me**, **Assumptions** (blue cells are inputs), **Issue Rates**, **Model** and **Fix Ranking** sheets. Model and Fix Ranking use real Excel formulas (`SUMIFS`, `RANK`, etc.) that point at the Assumptions sheet, so a finance reviewer can change an input in Excel and watch it flow through. The test suite recalculates the workbook and checks it has no `#REF!`, `#DIV/0!` or `#VALUE!` errors and matches the Python model to the rupee.
+The app's Download tab and `scripts/build_excel.py` build a workbook with **Read Me**, **Assumptions** (blue cells are inputs), **Issue Rates**, **Model** and **Fix Ranking** sheets. Model and Fix Ranking use real Excel formulas (`SUMIFS`, `RANK`, etc.) that point at the Assumptions sheet, so a finance reviewer can change an input in Excel and watch it flow through. The test suite recalculates the workbook and checks it has no `#REF!`, `#DIV/0!` or `#VALUE!` errors and matches the Python model to the rupee.
 
-## 5. Using it with real data
+## 6. Using it with real data
 
 1. Run the [audit](https://github.com/rie4i0k/bsc-cx-audit) on hand-collected public reviews and test orders, and download its `issue_rates.csv`.
 2. Upload it here (**Upload a CSV** in the sidebar, and tick *This file is built from real data*), or publish it to the audit repo so this app picks it up automatically.
@@ -91,7 +102,7 @@ python -m pytest                      # tests
 pip install formulas && python -m pytest -m slow   # also recalculates the Excel workbook
 ```
 
-## 6. Limitations
+## 7. Limitations
 
 - **Assumption-driven.** The rupee values are only as good as the assumptions. The defaults are illustrative, not BSC's figures. Use the sensitivity tab to see which ones matter.
 - **Small samples upstream.** Issue rates from cells with few reviews are noisy. The ranking shows how much of each fix's value depends on them.
@@ -99,7 +110,7 @@ pip install formulas && python -m pytest -m slow   # also recalculates the Excel
 - **Simple economics.** One year of lost repeat margin, no discounting, no interaction between fixes, and expected reductions are estimates until the re-audit measures them.
 - **Synthetic sample data.** The bundled files and the audit's current output are invented to demonstrate the method.
 
-## 7. Project structure
+## 8. Project structure
 
 ```
 app.py                  Streamlit app
@@ -107,6 +118,8 @@ src/model.py            the four formulas, fix ranking, sensitivity, before/afte
 src/excel.py            Excel workbook with live formulas
 src/data.py             reads issue_rates.csv from GitHub / upload / sample
 src/ui.py               shared look and feel
+excel/                  the Excel model (default assumptions, synthetic sample)
+scripts/build_excel.py  rebuilds it
 config/assumptions.yaml every input, with description and source
 config/settings.yaml    audit URL, links, sensitivity settings
 data/sample/            SYNTHETIC issue rates (before and after a fix)

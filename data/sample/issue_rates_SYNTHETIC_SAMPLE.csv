@@ -1,0 +1,43 @@
+product_category,channel_type,issue_type,issue_rate,sample_size,low_sample_flag
+Fragrance,Marketplace,delivery_delay,0.0,3,True
+Fragrance,Marketplace,wrong_or_missing_item,0.0,3,True
+Fragrance,Marketplace,product_quality,0.3333,3,True
+Fragrance,Marketplace,warranty_or_support,0.0,3,True
+Fragrance,Marketplace,refund_or_return,0.0,3,True
+Fragrance,Marketplace,pricing_or_value,0.3333,3,True
+Razor,Marketplace,delivery_delay,0.2,20,False
+Razor,Marketplace,wrong_or_missing_item,0.05,20,False
+Razor,Marketplace,product_quality,0.1,20,False
+Razor,Marketplace,warranty_or_support,0.0,20,False
+Razor,Marketplace,refund_or_return,0.1,20,False
+Razor,Marketplace,pricing_or_value,0.05,20,False
+Razor,Quick commerce,delivery_delay,0.0,5,True
+Razor,Quick commerce,wrong_or_missing_item,0.4,5,True
+Razor,Quick commerce,product_quality,0.0,5,True
+Razor,Quick commerce,warranty_or_support,0.0,5,True
+Razor,Quick commerce,refund_or_return,0.0,5,True
+Razor,Quick commerce,pricing_or_value,0.0,5,True
+Shaving consumables,Quick commerce,delivery_delay,0.0,5,True
+Shaving consumables,Quick commerce,wrong_or_missing_item,0.6,5,True
+Shaving consumables,Quick commerce,product_quality,0.4,5,True
+Shaving consumables,Quick commerce,warranty_or_support,0.0,5,True
+Shaving consumables,Quick commerce,refund_or_return,0.0,5,True
+Shaving consumables,Quick commerce,pricing_or_value,0.0,5,True
+Skincare,Own website,delivery_delay,0.6667,3,True
+Skincare,Own website,wrong_or_missing_item,0.0,3,True
+Skincare,Own website,product_quality,0.0,3,True
+Skincare,Own website,warranty_or_support,0.0,3,True
+Skincare,Own website,refund_or_return,0.0,3,True
+Skincare,Own website,pricing_or_value,0.3333,3,True
+Trimmer,Marketplace,delivery_delay,0.05,20,False
+Trimmer,Marketplace,wrong_or_missing_item,0.1,20,False
+Trimmer,Marketplace,product_quality,0.35,20,False
+Trimmer,Marketplace,warranty_or_support,0.45,20,False
+Trimmer,Marketplace,refund_or_return,0.15,20,False
+Trimmer,Marketplace,pricing_or_value,0.0,20,False
+Trimmer,Own website,delivery_delay,0.5,4,True
+Trimmer,Own website,wrong_or_missing_item,0.0,4,True
+Trimmer,Own website,product_quality,0.0,4,True
+Trimmer,Own website,warranty_or_support,0.5,4,True
+Trimmer,Own website,refund_or_return,0.0,4,True
+Trimmer,Own website,pricing_or_value,0.0,4,True
